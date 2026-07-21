@@ -55,8 +55,11 @@ export default function DownloadSection() {
           transition={{ delay: 0.3, type: 'spring', stiffness: 200 }}
           className="inline-block mb-16"
         >
-          <a
-            href="#"
+          <button
+            onClick={(e) => {
+              e.preventDefault();
+              window.dispatchEvent(new Event('openDownloadModal'));
+            }}
             id="main-download-btn"
             className="relative group inline-flex items-center gap-3 px-10 py-5 rounded-full text-white font-black text-xl overflow-hidden"
             style={{
@@ -93,7 +96,7 @@ export default function DownloadSection() {
               <Download size={24} className="group-hover:animate-bounce" />
               Download APK
             </span>
-          </a>
+          </button>
 
           {/* Glow below button */}
           <div className="mt-4 flex justify-center">

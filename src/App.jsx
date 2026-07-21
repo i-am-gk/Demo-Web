@@ -9,6 +9,7 @@ import HeroSection from './components/HeroSection';
 import ProblemSection from './components/ProblemSection';
 import SolutionSection from './components/SolutionSection';
 import FeaturesSection from './components/FeaturesSection';
+import ComparisonSection from './components/ComparisonSection';
 import PipelineSection from './components/PipelineSection';
 import WhySection from './components/WhySection';
 import TechnologiesSection from './components/TechnologiesSection';
@@ -54,6 +55,7 @@ export default function App() {
         <ProblemSection />
         <SolutionSection />
         <FeaturesSection />
+        <ComparisonSection />
         <PipelineSection />
         <WhySection />
         <TechnologiesSection />

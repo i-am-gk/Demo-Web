@@ -106,6 +106,12 @@ export default function Footer() {
                       href={link.href}
                       target={link.external ? '_blank' : undefined}
                       rel={link.external ? 'noopener noreferrer' : undefined}
+                      onClick={(e) => {
+                        if (link.label === 'Download APK') {
+                          e.preventDefault();
+                          window.dispatchEvent(new Event('openDownloadModal'));
+                        }
+                      }}
                       className="text-slate-500 hover:text-white text-sm flex items-center gap-1 transition-colors duration-200 group"
                     >
                       {link.label}
@@ -139,7 +145,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              COMSATS University Islamabad
+              COMSATS University Islamabad, Abbottabad Campus
             </a>
           </div>
 

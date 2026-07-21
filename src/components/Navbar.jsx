@@ -62,12 +62,12 @@ export default function Navbar() {
 
           {/* CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <a
-              href="#download"
+            <button
+              onClick={() => window.dispatchEvent(new Event('openDownloadModal'))}
               className="btn-primary text-white text-sm font-semibold px-5 py-2.5 rounded-full flex items-center gap-2 relative z-10"
             >
               <span>Download APK</span>
-            </a>
+            </button>
           </div>
 
           {/* Mobile menu button */}
@@ -102,13 +102,15 @@ export default function Navbar() {
                   {link.label}
                 </a>
               ))}
-              <a
-                href="#download"
-                onClick={() => setMenuOpen(false)}
-                className="btn-primary text-white text-sm font-semibold px-5 py-3 rounded-full text-center mt-2 relative z-10"
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  window.dispatchEvent(new Event('openDownloadModal'));
+                }}
+                className="btn-primary text-white text-sm font-semibold px-5 py-3 rounded-full text-center mt-2 relative z-10 w-full"
               >
                 Download APK
-              </a>
+              </button>
             </div>
           </motion.div>
         )}

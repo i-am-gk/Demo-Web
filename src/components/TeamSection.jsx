@@ -7,7 +7,7 @@ const FACULTY = [
     name: 'Dr. Rabnawaz Jadoon',
     role: 'Project Supervisor',
     dept: 'Department of Computer Science',
-    university: 'COMSATS University Islamabad',
+    university: 'COMSATS University Islamabad Abbottabad Campus',
     avatar: 'https://ui-avatars.com/api/?name=Rabnawaz+Jadoon&background=0c1628&color=f59e0b&size=200&bold=true&font-size=0.33',
     linkedin: '#',
     github: '#',
@@ -22,7 +22,7 @@ const FACULTY = [
     name: 'Dr. Ahmed Saeed Khattak',
     role: 'Co-Supervisor',
     dept: 'Department of Computer Science',
-    university: 'COMSATS University Islamabad',
+    university: 'COMSATS University Islamabad Abbottabad Campus',
     avatar: 'https://ui-avatars.com/api/?name=Ahmed+Khattak&background=0c1a2e&color=38bdf8&size=200&bold=true&font-size=0.33',
     linkedin: '#',
     github: '#',
@@ -44,6 +44,10 @@ const STUDENTS = [
     avatar: 'https://ui-avatars.com/api/?name=Ghani+Khan&background=0F172A&color=2563EB&size=200&bold=true&font-size=0.33',
     linkedin: '#',
     github: '#',
+    accentFrom: '#2563eb',
+    accentTo: '#3b82f6',
+    borderColor: 'rgba(37,99,235,0.35)',
+    glowColor: 'rgba(37,99,235,0.18)',
   },
   {
     name: 'Sardar Hasnain Hamid',
@@ -52,6 +56,10 @@ const STUDENTS = [
     avatar: 'https://ui-avatars.com/api/?name=Hasnain+Hamid&background=0F172A&color=06B6D4&size=200&bold=true&font-size=0.33',
     linkedin: '#',
     github: '#',
+    accentFrom: '#06b6d4',
+    accentTo: '#22d3ee',
+    borderColor: 'rgba(6,182,212,0.35)',
+    glowColor: 'rgba(6,182,212,0.18)',
   },
   {
     name: 'Mahnoor Kalsoom',
@@ -60,6 +68,10 @@ const STUDENTS = [
     avatar: 'https://ui-avatars.com/api/?name=Mahnoor+Kalsoom&background=0F172A&color=14B8A6&size=200&bold=true&font-size=0.33',
     linkedin: '#',
     github: '#',
+    accentFrom: '#14b8a6',
+    accentTo: '#2dd4bf',
+    borderColor: 'rgba(20,184,166,0.35)',
+    glowColor: 'rgba(20,184,166,0.18)',
   },
 ];
 
@@ -231,50 +243,138 @@ function FacultyCard({ person, index }) {
 function StudentCard({ person, index }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30, scale: 0.95 }}
+      initial={{ opacity: 0, y: 50, scale: 0.95 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1, ease: [0.23, 1, 0.32, 1] }}
-      whileHover={{ y: -8, transition: { duration: 0.3 } }}
-      className="glass-card rounded-2xl p-6 flex flex-col items-center gap-4 text-center group"
+      transition={{ duration: 0.7, delay: index * 0.15, ease: [0.23, 1, 0.32, 1] }}
+      whileHover={{ y: -8, transition: { duration: 0.35 } }}
+      className="relative flex-1 min-w-0 rounded-3xl overflow-hidden group w-full"
     >
-      {/* Avatar */}
-      <div className="relative">
-        <div className="w-20 h-20 rounded-full overflow-hidden ring-2 ring-blue-500/30 group-hover:ring-cyan-500/60 transition-all duration-300 shadow-lg">
-          <img src={person.avatar} alt={person.name} className="w-full h-full object-cover" />
-        </div>
-        <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 border-2 border-slate-900 flex items-center justify-center">
-          <div className="w-1.5 h-1.5 rounded-full bg-white" />
-        </div>
-      </div>
+      {/* Animated gradient border via pseudo-wrapper */}
+      <div
+        className="absolute inset-0 rounded-3xl pointer-events-none"
+        style={{
+          padding: '1.5px',
+          background: `linear-gradient(135deg, ${person.accentFrom}80, transparent 50%, ${person.accentTo}60)`,
+          WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+          WebkitMaskComposite: 'xor',
+          maskComposite: 'exclude',
+        }}
+      />
 
-      {/* Info */}
-      <div>
-        <h3 className="text-white font-bold text-base leading-tight">{person.name}</h3>
-        <div className="gradient-text font-semibold text-xs mt-1">{person.role}</div>
-        <div className="text-slate-500 text-xs mt-1 leading-tight">{person.dept}</div>
-      </div>
+      {/* Outer glow */}
+      <motion.div
+        animate={{ opacity: [0.6, 1, 0.6] }}
+        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute inset-0 rounded-3xl pointer-events-none"
+        style={{
+          boxShadow: `0 0 40px ${person.glowColor}, 0 0 80px ${person.glowColor}`,
+        }}
+      />
 
-      {/* Links */}
-      <div className="flex gap-2.5 mt-auto">
-        <a
-          href={person.linkedin}
-          className="w-8 h-8 rounded-full bg-blue-600/15 border border-blue-500/20 flex items-center justify-center text-blue-400 hover:bg-blue-600/35 hover:border-blue-400/50 transition-all duration-200"
+      {/* Spotlight background */}
+      <div
+        className="absolute inset-0 rounded-3xl pointer-events-none"
+        style={{
+          background: `radial-gradient(ellipse at 50% 0%, ${person.glowColor} 0%, transparent 70%)`,
+        }}
+      />
+
+      {/* Glass card body */}
+      <div
+        className="relative h-full flex flex-col items-center text-center p-6 rounded-3xl"
+        style={{
+          background: 'rgba(15, 23, 42, 0.72)',
+          backdropFilter: 'blur(28px)',
+          WebkitBackdropFilter: 'blur(28px)',
+          border: `1px solid ${person.borderColor}`,
+        }}
+      >
+        {/* Floating animation on badge */}
+        <motion.div
+          animate={{ y: [0, -4, 0] }}
+          transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: index * 0.5 }}
+          className="mb-5"
         >
-          <Link2 size={13} />
-        </a>
-        <a
-          href={person.github}
-          className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:bg-white/10 hover:text-white transition-all duration-200"
+          {/* Badge */}
+          <div
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold mb-0"
+            style={{
+              background: `linear-gradient(135deg, ${person.accentFrom}25, ${person.accentTo}15)`,
+              border: `1px solid ${person.accentFrom}50`,
+              color: person.accentFrom,
+            }}
+          >
+            <Award size={11} />
+            {person.role}
+          </div>
+        </motion.div>
+
+        {/* Avatar with animated ring */}
+        <div className="relative mb-5">
+          {/* Pulsing ring */}
+          <motion.div
+            animate={{ scale: [1, 1.12, 1], opacity: [0.6, 0.2, 0.6] }}
+            transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: index * 0.4 }}
+            className="absolute inset-0 rounded-full"
+            style={{ boxShadow: `0 0 0 6px ${person.accentFrom}30` }}
+          />
+          {/* Solid ring */}
+          <div
+            className="w-24 h-24 rounded-full overflow-hidden shadow-2xl mx-auto"
+            style={{
+              border: `3px solid ${person.accentFrom}`,
+              boxShadow: `0 0 0 3px ${person.accentFrom}60, 0 8px 30px ${person.glowColor}`,
+            }}
+          >
+            <img
+              src={person.avatar}
+              alt={person.name}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+
+        {/* Name & dept */}
+        <h3
+          className="text-lg font-black mb-1 leading-tight"
+          style={{ color: '#fff' }}
         >
-          <GitBranch size={13} />
-        </a>
-        <a
-          href="#"
-          className="w-8 h-8 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 hover:bg-cyan-500/25 transition-all duration-200"
-        >
-          <ExternalLink size={13} />
-        </a>
+          {person.name}
+        </h3>
+        <div className="flex items-center gap-1.5 text-slate-400 text-xs mb-5 justify-center">
+          <BookOpen size={11} />
+          {person.dept}
+        </div>
+
+        {/* Divider */}
+        <div
+          className="w-12 h-px mb-4 mt-auto"
+          style={{ background: `linear-gradient(90deg, transparent, ${person.accentFrom}60, transparent)` }}
+        />
+
+        {/* Links */}
+        <div className="flex gap-2 justify-center">
+          <a
+            href={person.linkedin}
+            className="w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200"
+            style={{
+              background: `${person.accentFrom}15`,
+              border: `1px solid ${person.accentFrom}30`,
+              color: person.accentFrom,
+            }}
+            onMouseEnter={e => e.currentTarget.style.background = `${person.accentFrom}30`}
+            onMouseLeave={e => e.currentTarget.style.background = `${person.accentFrom}15`}
+          >
+            <Link2 size={13} />
+          </a>
+          <a
+            href={person.github}
+            className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:bg-white/10 hover:text-white transition-all duration-200"
+          >
+            <GitBranch size={13} />
+          </a>
+        </div>
       </div>
     </motion.div>
   );
@@ -341,21 +441,21 @@ export default function TeamSection() {
           </motion.p>
         </div>
 
-        {/* ── Faculty Mentors ── */}
-        <SectionLabel icon={Award} label="Project Supervision" color="#f59e0b" delay={0.05} />
-
-        <div className="flex flex-col sm:flex-row gap-6 justify-center mb-20">
-          {FACULTY.map((person, i) => (
-            <FacultyCard key={person.name} person={person} index={i} />
-          ))}
-        </div>
-
         {/* ── Student Team ── */}
         <SectionLabel icon={GraduationCap} label="Student Development Team" color="#06B6D4" delay={0.05} />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-3xl mx-auto">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto mb-20">
           {STUDENTS.map((person, i) => (
             <StudentCard key={person.name} person={person} index={i} />
+          ))}
+        </div>
+
+        {/* ── Faculty Mentors ── */}
+        <SectionLabel icon={Award} label="Project Supervision" color="#f59e0b" delay={0.05} />
+
+        <div className="flex flex-col sm:flex-row gap-6 justify-center">
+          {FACULTY.map((person, i) => (
+            <FacultyCard key={person.name} person={person} index={i} />
           ))}
         </div>
 
@@ -371,7 +471,7 @@ export default function TeamSection() {
             <div className="w-1 h-1 rounded-full bg-slate-700" />
             Department of Computer Science · Software Engineering
             <div className="w-1 h-1 rounded-full bg-slate-700" />
-            COMSATS University Islamabad
+            COMSATS University Islamabad, Abbottabad Campus
             <div className="w-1 h-1 rounded-full bg-slate-700" />
             Final Year Project 2026
           </div>

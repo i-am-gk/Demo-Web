@@ -1,20 +1,34 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
-import { Play, Download, ChevronDown, Mic } from 'lucide-react';
+import { Play, Download, ChevronDown, Mic, ShieldAlert, X } from 'lucide-react';
 import logoUrl from '../assets/appcircle.png';
 
 import homeScreenImg from '../assets/HomeScreen.jpeg';
-import objDetImg from '../assets/Object detection sample 1.jpeg';
-import ocrImg from '../assets/OCR sample 1.jpeg';
-import gestureImg from '../assets/Gesture1.jpeg';
+import objDet1Img from '../assets/Object detection sample 1.jpeg';
+import objDet2Img from '../assets/Object detection sample 2.jpeg';
+import objDet3Img from '../assets/Object detection sample 3.jpeg';
+import objDet4Img from '../assets/Object detection sample 4.jpeg';
+import ocr1Img from '../assets/OCR sample 1.jpeg';
+import ocr2Img from '../assets/OCR sample 2.jpeg';
+import gesture1Img from '../assets/Gesture1.jpeg';
+import gesture2Img from '../assets/Gesture2.jpeg';
+import gesture3Img from '../assets/Gesture3.jpeg';
+import gesture4Img from '../assets/Gesture4.jpeg';
 import settingsImg from '../assets/Settings.jpeg';
 
 const PHONE_SCREENS = [
   { label: 'Home', image: homeScreenImg },
-  { label: 'Object Detection', image: objDetImg },
-  { label: 'OCR', image: ocrImg },
-  { label: 'Gesture', image: gestureImg },
+  { label: 'Object Detection 1', image: objDet1Img },
+  { label: 'Object Detection 2', image: objDet2Img },
+  { label: 'Object Detection 3', image: objDet3Img },
+  { label: 'Object Detection 4', image: objDet4Img },
+  { label: 'OCR 1', image: ocr1Img },
+  { label: 'OCR 2', image: ocr2Img },
+  { label: 'Gesture 1', image: gesture1Img },
+  { label: 'Gesture 2', image: gesture2Img },
+  { label: 'Gesture 3', image: gesture3Img },
+  { label: 'Gesture 4', image: gesture3Img },
   { label: 'Settings', image: settingsImg },
 ];
 
@@ -70,6 +84,13 @@ function PhoneScreen({ screen, isActive }) {
 
 export default function HeroSection() {
   const [activeScreen, setActiveScreen] = useState(0);
+  const [showDownloadAlert, setShowDownloadAlert] = useState(false);
+
+  useEffect(() => {
+    const handleOpenModal = () => setShowDownloadAlert(true);
+    window.addEventListener('openDownloadModal', handleOpenModal);
+    return () => window.removeEventListener('openDownloadModal', handleOpenModal);
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -96,7 +117,7 @@ export default function HeroSection() {
               className="inline-flex items-center gap-2 self-start px-4 py-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-300 text-xs font-medium"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-              Final Year Project 2026 — COMSATS University Islamabad
+              PRESENTING AURAL SIGHT - LET YOUR EARS GUIDE YOUR EYES
             </motion.div>
 
             {/* Title */}
@@ -175,14 +196,14 @@ export default function HeroSection() {
                 <Play size={16} fill="white" />
                 Watch Demo
               </a>
-              <a
-                href="#download"
+              <button
                 id="download-apk-btn"
+                onClick={() => setShowDownloadAlert(true)}
                 className="btn-primary text-white font-semibold px-6 py-3.5 rounded-full flex items-center gap-2.5 relative z-10"
               >
                 <Download size={16} />
                 Download APK
-              </a>
+              </button>
               <a
                 href="#problem"
                 id="learn-more-btn"
@@ -257,11 +278,10 @@ export default function HeroSection() {
                     <button
                       key={i}
                       onClick={() => setActiveScreen(i)}
-                      className={`transition-all duration-300 rounded-full ${
-                        i === activeScreen
-                          ? 'w-6 h-1.5 bg-cyan-400'
-                          : 'w-1.5 h-1.5 bg-white/20'
-                      }`}
+                      className={`transition-all duration-300 rounded-full ${i === activeScreen
+                        ? 'w-6 h-1.5 bg-cyan-400'
+                        : 'w-1.5 h-1.5 bg-white/20'
+                        }`}
                     />
                   ))}
                 </div>
@@ -322,6 +342,53 @@ export default function HeroSection() {
           <ChevronDown size={16} className="text-slate-500" />
         </motion.div>
       </motion.div>
+
+      {/* Protected APK Modal */}
+      <AnimatePresence>
+        {showDownloadAlert && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm"
+            onClick={() => setShowDownloadAlert(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              transition={{ type: 'spring', bounce: 0.4 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-md p-8 overflow-hidden text-center glass rounded-3xl border border-blue-500/30 bg-slate-900/90 shadow-2xl"
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-cyan-500/10 pointer-events-none" />
+
+              <button
+                onClick={() => setShowDownloadAlert(false)}
+                className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors"
+              >
+                <X size={20} />
+              </button>
+
+              <div className="mx-auto w-16 h-16 rounded-full bg-blue-500/20 border border-blue-500/30 flex items-center justify-center mb-6 text-blue-400">
+                <ShieldAlert size={32} />
+              </div>
+
+              <h3 className="text-2xl font-bold text-white mb-3">Protected Repository</h3>
+              <p className="text-slate-300 leading-relaxed text-sm mb-6">
+                This APK is securely stored in a private GitHub repository. To download and install it, you must be an authorized user. Please contact the team for access.
+              </p>
+
+              <button
+                onClick={() => setShowDownloadAlert(false)}
+                className="btn-primary w-full py-3 rounded-xl text-white font-semibold flex items-center justify-center gap-2"
+              >
+                Understood
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
