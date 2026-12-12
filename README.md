@@ -75,23 +75,6 @@ This web showcase repository (`Demo-Web`) brings the **Aural Sight** experience 
 
 ---
 
-## ⚙️ AI Processing Pipeline
-
-```mermaid
-flowchart TD
-    A["🎙️ Wake Word Detected<br/>(Hey Alexa)"] --> B["🗣️ Voice Recognition<br/>Command Understood"]
-    B --> C["🧠 AI Decision Engine<br/>Processing Intent"]
-    C --> D["🔀 Module Selection<br/>Routing to Service"]
-    D --> E1["📷 Object Detection<br/>TFLite · SSD MobileNet"]
-    D --> E2["📄 OCR Reader<br/>Google ML Kit"]
-    D --> E3["✋ Gesture Recognition<br/>MediaPipe Hands"]
-    E1 --> F["🔊 Text-to-Speech & Haptic Feedback<br/>Audio Response Delivered"]
-    E2 --> F
-    E3 --> F
-```
-
----
-
 ## 🛠️ Technology Stack
 
 ### 📱 Aural Sight Mobile Application ([Original Repository](https://github.com/i-am-gk/Aural-Sight))
