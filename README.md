@@ -2,7 +2,7 @@
 
 # 👁️‍🗨️ Aural Sight — *Let Your Ears Guide Your Eyes*
 
-### Official Interactive Web Showcase & Product Demo for the Aural Sight Mobile Application
+### Official Interactive Web Showcase & Product Demo for the Aural Sight Mobile App
 
 [![Live Web Demo](https://img.shields.io/badge/Live_Web_Demo-demo--web--six.vercel.app-14B8A6?style=for-the-badge&logo=vercel&logoColor=white)](https://demo-web-six.vercel.app)
 [![Original App Repo](https://img.shields.io/badge/Original_Aural_Sight_Repo-i--am--gk%2FAural--Sight-02569B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/i-am-gk/Aural-Sight)
