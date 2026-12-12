@@ -2,24 +2,30 @@
 
 # 👁️‍🗨️ Aural Sight — *Let Your Ears Guide Your Eyes*
 
-### Offline AI-Powered Mobile Assistant & Interactive Web Showcase
+### Official Interactive Web Showcase & Product Demo for the Aural Sight Mobile App
 
+[![Live Web Demo](https://img.shields.io/badge/Live_Web_Demo-demo--web--six.vercel.app-14B8A6?style=for-the-badge&logo=vercel&logoColor=white)](https://demo-web-six.vercel.app)
+[![Original App Repo](https://img.shields.io/badge/Original_Aural_Sight_Repo-i--am--gk%2FAural--Sight-02569B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/i-am-gk/Aural-Sight)
+[![FYP Award](https://img.shields.io/badge/FYP_Competition-4th_Position-F59E0B?style=for-the-badge&logo=trophy&logoColor=white)](https://fyp-evaluation.vercel.app/)
 [![React](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8.1-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Flutter](https://img.shields.io/badge/Mobile_App-Flutter_%26_Dart-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev/)
-[![TensorFlow Lite](https://img.shields.io/badge/AI-TensorFlow_Lite-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)](https://www.tensorflow.org/lite)
-[![MediaPipe](https://img.shields.io/badge/Gestures-MediaPipe-0097A7?style=for-the-badge)](https://developers.google.com/mediapipe)
-[![100% Offline](https://img.shields.io/badge/Processing-100%25_On--Device-14B8A6?style=for-the-badge)](#)
-[![FYP Award](https://img.shields.io/badge/FYP_Competition-4th_Position-F59E0B?style=for-the-badge&logo=trophy&logoColor=white)](https://fyp-evaluation.vercel.app/)
+[![Flutter](https://img.shields.io/badge/Mobile_App-Flutter_%26_Dart-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://github.com/i-am-gk/Aural-Sight)
+[![100% Offline](https://img.shields.io/badge/Processing-100%25_On--Device-10B981?style=for-the-badge)](#)
 
 <p align="center">
-  <strong>Empowering visually impaired individuals with 100% offline object detection, optical character recognition (OCR), touch-free hand gesture recognition, and intelligent voice interaction.</strong>
+  <strong>An interactive web showcase demonstrating Aural Sight's 100% offline object detection, optical character recognition (OCR), touch-free hand gesture recognition, and intelligent voice interaction.</strong>
 </p>
 
-[🏆 Competition Results](https://fyp-evaluation.vercel.app/) · [✨ Core Features](#-core-features) · [⚙️ AI Pipeline](#️-ai-processing-pipeline) · [👨‍💻 Team & Contributions](#-team--contributions) · [🚀 Local Setup](#-getting-started)
+[🌐 Live Web Demo](https://demo-web-six.vercel.app) · [📱 Original Aural Sight Repo](https://github.com/i-am-gk/Aural-Sight) · [🏆 Competition Results](https://fyp-evaluation.vercel.app/) · [✨ Core Features](#-core-features) · [⚙️ AI Pipeline](#️-ai-processing-pipeline) · [👨‍💻 Team](#-team--contributions) · [🚀 Local Setup](#-getting-started)
 
 </div>
+
+> ### 📌 About This Repository (`Demo-Web`)
+> This repository hosts the **interactive web showcase & live demonstration website** ([demo-web-six.vercel.app](https://demo-web-six.vercel.app)) built to visually present the **Aural Sight** mobile application, its UI tour, and its on-device AI workflow in the browser.  
+>
+> 🔗 **For the original Aural Sight mobile application repository (Flutter, TensorFlow Lite, MediaPipe & Google ML Kit source code), visit here:**  
+> 👉 **[https://github.com/i-am-gk/Aural-Sight](https://github.com/i-am-gk/Aural-Sight)**
 
 ---
 
@@ -35,7 +41,7 @@
 
 **Aural Sight** addresses the everyday independence challenges faced by millions of visually impaired individuals—navigating unfamiliar spaces, reading printed medicine labels/signs, and recognizing everyday objects—without requiring cloud connectivity, paid subscriptions, or compromising user privacy.
 
-This repository hosts the **official interactive landing page & showcase web application** for Aural Sight, featuring:
+This web showcase repository (`Demo-Web`) brings the **Aural Sight** experience to the web through:
 - 📱 **Interactive App Screen Tour** showcasing real mobile UI screenshots (Home, Object Detection, OCR, Gestures, Settings)
 - 🎬 **Live Interactive Demo Simulation** demonstrating real-time Object Detection, OCR scanning, and Gesture Control with timeline seeking & fullscreen support
 - 🧠 **Animated AI Pipeline Visualization** illustrating the end-to-end voice-to-speech workflow
@@ -88,13 +94,13 @@ flowchart TD
 
 ## 🛠️ Technology Stack
 
-### 📱 Aural Sight Mobile Application
+### 📱 Aural Sight Mobile Application ([Original Repository](https://github.com/i-am-gk/Aural-Sight))
 - **Framework & Language:** Flutter, Dart
 - **On-Device Machine Learning:** TensorFlow Lite (SSD MobileNet), Google ML Kit (OCR & Vision), MediaPipe (Hand Landmarks)
 - **Model Training & Preprocessing:** Python, Google Colab
 - **Local Persistence & Design:** Hive Database, Shared Preferences, Figma
 
-### 🌐 Showcase Web Application (This Repo)
+### 🌐 Interactive Demo Web Application (This Repository)
 - **Frontend:** React `19.2`, Vite `8.1`, Tailwind CSS `4.3` (`@tailwindcss/vite`)
 - **Animations & Smooth Scrolling:** Framer Motion `12.42`, Lenis `1.3`, GSAP `3.15` (`ScrollTrigger`), `react-type-animation`
 - **Icons & Tooling:** Lucide React `1.25`, Oxlint `1.71`
@@ -165,6 +171,7 @@ flowchart TD
 ## 📁 Project Structure
 
 ```text
+Demo-Web/
 ├── public/
 │   └── favicon.svg
 ├── src/
@@ -206,9 +213,9 @@ flowchart TD
 ### Installation & Local Development
 
 ```bash
-# 1. Clone the repository
-git clone <your-repository-url>
-cd DEMO_WEB
+# 1. Clone this demo repository
+git clone [https://github.com/i-am-gk/Demo-Web.git](https://github.com/i-am-gk/Demo-Web.git)
+cd Demo-Web
 
 # 2. Install dependencies
 npm install
@@ -230,10 +237,10 @@ Open **http://localhost:5173** in your browser.
 
 ---
 
-## 📦 APK Access
+## 📦 Original Mobile Repository & APK Access
 
-> 🔒 The Android APK (`Android 7.0+`, `~45 MB`, `Version 1.0`) is hosted in a **private GitHub repository**.  
-> To request authorized download access, please reach out to any team member below.
+> 📱 **Original Aural Sight Mobile App Repository:** Explore the complete Flutter, TensorFlow Lite, MediaPipe, and Google ML Kit mobile codebase at **[https://github.com/i-am-gk/Aural-Sight](https://github.com/i-am-gk/Aural-Sight)**.  
+> 🔒 **Pre-Built Android APK** (`Android 7.0+`, `~45 MB`, `Version 1.0`): To request direct APK download access, please reach out to any team member below.
 
 ---
 
