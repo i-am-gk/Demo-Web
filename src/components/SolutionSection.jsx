@@ -133,11 +133,11 @@ export default function SolutionSection() {
 
   useEffect(() => {
     if (!isInView) return;
-    const interval = setInterval(() => {
+    const timeout = setTimeout(() => {
       setActiveIndex((prev) => (prev + 1) % SCREENS.length);
     }, 2500);
-    return () => clearInterval(interval);
-  }, [isInView]);
+    return () => clearTimeout(timeout);
+  }, [isInView, activeIndex]);
 
   return (
     <section id="solution" className="relative py-32 overflow-hidden" style={{ zIndex: 1 }}>
@@ -189,8 +189,9 @@ export default function SolutionSection() {
                 {SCREENS.map((s, i) => (
                   <button
                     key={s.label}
+                    type="button"
                     onClick={() => setActiveIndex(i)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 cursor-pointer ${
                       i === activeIndex
                         ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-500/30'
                         : 'bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white border border-white/10'
@@ -208,11 +209,19 @@ export default function SolutionSection() {
             {SCREENS.map((screen, i) => (
               <motion.div
                 key={screen.label}
+                role="button"
+                tabIndex={0}
                 initial={{ opacity: 0, x: 30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
                 onClick={() => setActiveIndex(i)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActiveIndex(i);
+                  }
+                }}
                 className={`p-5 rounded-2xl cursor-pointer transition-all duration-300 ${
                   i === activeIndex
                     ? 'glass-card border-cyan-500/40 bg-cyan-500/5'

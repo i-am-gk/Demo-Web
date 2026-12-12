@@ -68,14 +68,20 @@ function TimelineItem({ item, index }) {
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.7, delay: index * 0.1, ease: [0.23, 1, 0.32, 1] }}
-      className={`flex items-center gap-6 ${isLeft ? 'flex-row' : 'flex-row-reverse'} relative`}
+      className={`flex flex-col md:items-center gap-6 ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'} relative`}
     >
       {/* Card */}
       <div className="flex-1 glass-card rounded-2xl p-6 group">
-        <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold mb-3 bg-gradient-to-r ${item.color} bg-opacity-20`}
-          style={{ color: item.glow }}>
+        <div
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold mb-3"
+          style={{
+            backgroundColor: `${item.glow}20`,
+            border: `1px solid ${item.glow}40`,
+            color: item.glow,
+          }}
+        >
           {item.phase}
-          <span className="text-slate-500 font-normal">· {item.period}</span>
+          <span className="text-slate-400 font-normal">· {item.period}</span>
         </div>
         <div className="flex items-start gap-3">
           <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center flex-shrink-0 shadow-lg`}
@@ -90,7 +96,7 @@ function TimelineItem({ item, index }) {
       </div>
 
       {/* Center dot */}
-      <div className="relative flex-shrink-0 flex flex-col items-center">
+      <div className="relative flex-shrink-0 hidden md:flex flex-col items-center">
         <motion.div
           whileInView={{
             boxShadow: [`0 0 0 0 ${item.glow}80`, `0 0 0 12px transparent`],

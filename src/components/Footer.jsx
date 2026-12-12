@@ -27,8 +27,26 @@ const FOOTER_LINKS = [
       { label: 'Meet the Team', href: '#team' },
       { label: 'COMSATS University', href: 'https://comsats.edu.pk', external: true },
       { label: 'Software Engineering', href: '#team' },
-      { label: 'Contact Us', href: 'mailto:auralsight@comsats.edu.pk' },
+      { label: 'Contact Us', href: '#contact' },
     ],
+  },
+];
+
+const TEAM_CONTACTS = [
+  {
+    name: 'Ghani Abdul Rehman Khan',
+    email: 'ghanikhan1014@gmail.com',
+    accent: '#3b82f6',
+  },
+  {
+    name: 'Mahnoor Kalsoom',
+    email: 'mahnoorkalsoom512@gmail.com',
+    accent: '#14b8a6',
+  },
+  {
+    name: 'Sardar Hasnain Hamid',
+    email: 'hasnainsardar869@gmail.com',
+    accent: '#06b6d4',
   },
 ];
 
@@ -70,18 +88,25 @@ export default function Footer() {
             <div className="flex gap-3">
               <a
                 href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
                 className="w-9 h-9 rounded-xl glass border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:border-white/30 transition-all duration-200"
               >
                 <GitBranch size={16} />
               </a>
               <a
-                href="mailto:auralsight@comsats.edu.pk"
+                href="mailto:ghanikhan1014@gmail.com,mahnoorkalsoom512@gmail.com,hasnainsardar869@gmail.com"
+                aria-label="Email Aural Sight team"
                 className="w-9 h-9 rounded-xl glass border border-white/10 flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/30 transition-all duration-200"
               >
                 <Mail size={16} />
               </a>
               <a
                 href="https://comsats.edu.pk"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="COMSATS University website"
                 className="w-9 h-9 rounded-xl glass border border-white/10 flex items-center justify-center text-slate-400 hover:text-blue-400 hover:border-blue-500/30 transition-all duration-200"
               >
                 <ExternalLink size={16} />
@@ -124,6 +149,37 @@ export default function Footer() {
               </ul>
             </motion.div>
           ))}
+        </div>
+
+        {/* Contact Us */}
+        <div id="contact" className="mb-12">
+          <h4 className="text-white font-semibold text-sm mb-4 uppercase tracking-widest">Contact Us</h4>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {TEAM_CONTACTS.map((member) => (
+              <a
+                key={member.email}
+                href={`mailto:${member.email}`}
+                className="glass rounded-2xl p-4 border border-white/10 hover:border-cyan-500/35 flex items-center gap-3.5 transition-all duration-200 group min-w-0"
+              >
+                <div
+                  className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                  style={{
+                    backgroundColor: `${member.accent}1a`,
+                    border: `1px solid ${member.accent}40`,
+                    color: member.accent,
+                  }}
+                >
+                  <Mail size={16} />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-white text-sm font-semibold truncate group-hover:text-cyan-300 transition-colors">
+                    {member.name}
+                  </div>
+                  <div className="text-slate-400 text-xs truncate">{member.email}</div>
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
 
         {/* Bottom bar */}

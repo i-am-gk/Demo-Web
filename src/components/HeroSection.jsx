@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
-import { Play, Download, ChevronDown, Mic, ShieldAlert, X } from 'lucide-react';
+import { Play, Download, ChevronDown, Mic } from 'lucide-react';
 import logoUrl from '../assets/appcircle.png';
 
 import homeScreenImg from '../assets/HomeScreen.jpeg';
@@ -28,7 +28,7 @@ const PHONE_SCREENS = [
   { label: 'Gesture 1', image: gesture1Img },
   { label: 'Gesture 2', image: gesture2Img },
   { label: 'Gesture 3', image: gesture3Img },
-  { label: 'Gesture 4', image: gesture3Img },
+  { label: 'Gesture 4', image: gesture4Img },
   { label: 'Settings', image: settingsImg },
 ];
 
@@ -45,52 +45,21 @@ const VOICE_SEQUENCE = [
 const WAVEFORM_BARS = 24;
 
 function WaveformBar({ index }) {
+  const delay = ((index * 0.07) % 1.4).toFixed(2);
   return (
-    <motion.div
+    <div
       className="w-1 rounded-full bg-gradient-to-t from-blue-500 to-cyan-400"
-      animate={{
-        scaleY: [0.2, 1, 0.4, 0.8, 0.3, 1, 0.5],
-        opacity: [0.5, 1, 0.7, 1, 0.6, 1, 0.8],
+      style={{
+        height: '32px',
+        animation: `waveform-bar 1.4s ease-in-out ${delay}s infinite`,
+        willChange: 'transform, opacity',
       }}
-      transition={{
-        duration: 1.4,
-        repeat: Infinity,
-        delay: (index * 0.07) % 1.4,
-        ease: 'easeInOut',
-      }}
-      style={{ height: '32px' }}
     />
-  );
-}
-
-function PhoneScreen({ screen, isActive }) {
-  return (
-    <AnimatePresence mode="wait">
-      {isActive && (
-        <motion.div
-          key={screen.label}
-          initial={{ opacity: 0, scale: 0.95, filter: 'blur(8px)' }}
-          animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-          exit={{ opacity: 0, scale: 1.02, filter: 'blur(8px)' }}
-          transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
-          className="absolute inset-0 bg-black flex items-center justify-center"
-        >
-          <img src={screen.image} alt={screen.label} className="w-full h-full object-cover rounded-[2rem]" />
-        </motion.div>
-      )}
-    </AnimatePresence>
   );
 }
 
 export default function HeroSection() {
   const [activeScreen, setActiveScreen] = useState(0);
-  const [showDownloadAlert, setShowDownloadAlert] = useState(false);
-
-  useEffect(() => {
-    const handleOpenModal = () => setShowDownloadAlert(true);
-    window.addEventListener('openDownloadModal', handleOpenModal);
-    return () => window.removeEventListener('openDownloadModal', handleOpenModal);
-  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -99,10 +68,12 @@ export default function HeroSection() {
     return () => clearInterval(interval);
   }, []);
 
+  const currentScreen = PHONE_SCREENS[activeScreen];
+
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center pt-20 pb-10 overflow-hidden"
+      className="relative min-h-screen flex items-center pt-20 pb-20 sm:pb-24 overflow-hidden"
       style={{ zIndex: 1 }}
     >
       <div className="max-w-7xl mx-auto px-6 w-full">
@@ -193,16 +164,21 @@ export default function HeroSection() {
                 id="watch-demo-btn"
                 className="btn-primary text-white font-semibold px-6 py-3.5 rounded-full flex items-center gap-2.5 relative z-10"
               >
-                <Play size={16} fill="white" />
-                Watch Demo
+                <span className="relative z-10 flex items-center gap-2.5">
+                  <Play size={16} fill="white" />
+                  Watch Demo
+                </span>
               </a>
               <button
+                type="button"
                 id="download-apk-btn"
-                onClick={() => setShowDownloadAlert(true)}
+                onClick={() => window.dispatchEvent(new Event('openDownloadModal'))}
                 className="btn-primary text-white font-semibold px-6 py-3.5 rounded-full flex items-center gap-2.5 relative z-10"
               >
-                <Download size={16} />
-                Download APK
+                <span className="relative z-10 flex items-center gap-2.5">
+                  <Download size={16} />
+                  Download APK
+                </span>
               </button>
               <a
                 href="#problem"
@@ -266,21 +242,32 @@ export default function HeroSection() {
                       <div className="w-2 h-2 rounded-full bg-slate-700" />
                     </div>
 
-                    {PHONE_SCREENS.map((screen, i) => (
-                      <PhoneScreen key={screen.label} screen={screen} isActive={i === activeScreen} />
-                    ))}
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={currentScreen.label}
+                        initial={{ opacity: 0, scale: 0.95, filter: 'blur(8px)' }}
+                        animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                        exit={{ opacity: 0, scale: 1.02, filter: 'blur(8px)' }}
+                        transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
+                        className="absolute inset-0 bg-black flex items-center justify-center"
+                      >
+                        <img src={currentScreen.image} alt={currentScreen.label} className="w-full h-full object-cover rounded-[2rem]" />
+                      </motion.div>
+                    </AnimatePresence>
                   </div>
                 </div>
 
                 {/* Screen indicator dots */}
                 <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 flex gap-1.5">
-                  {PHONE_SCREENS.map((_, i) => (
+                  {PHONE_SCREENS.map((screen, i) => (
                     <button
-                      key={i}
+                      key={screen.label}
+                      type="button"
+                      aria-label={`Show ${screen.label} screen`}
                       onClick={() => setActiveScreen(i)}
-                      className={`transition-all duration-300 rounded-full ${i === activeScreen
-                        ? 'w-6 h-1.5 bg-cyan-400'
-                        : 'w-1.5 h-1.5 bg-white/20'
+                      className={`transition-all duration-300 rounded-full cursor-pointer ${i === activeScreen
+                        ? 'w-5 h-1.5 bg-cyan-400'
+                        : 'w-1.5 h-1.5 bg-white/20 hover:bg-white/40'
                         }`}
                     />
                   ))}
@@ -332,7 +319,7 @@ export default function HeroSection() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2 pointer-events-none"
       >
         <span className="text-slate-500 text-xs tracking-widest uppercase">Scroll</span>
         <motion.div
@@ -342,53 +329,6 @@ export default function HeroSection() {
           <ChevronDown size={16} className="text-slate-500" />
         </motion.div>
       </motion.div>
-
-      {/* Protected APK Modal */}
-      <AnimatePresence>
-        {showDownloadAlert && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm"
-            onClick={() => setShowDownloadAlert(false)}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              transition={{ type: 'spring', bounce: 0.4 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md p-8 overflow-hidden text-center glass rounded-3xl border border-blue-500/30 bg-slate-900/90 shadow-2xl"
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-cyan-500/10 pointer-events-none" />
-
-              <button
-                onClick={() => setShowDownloadAlert(false)}
-                className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors"
-              >
-                <X size={20} />
-              </button>
-
-              <div className="mx-auto w-16 h-16 rounded-full bg-blue-500/20 border border-blue-500/30 flex items-center justify-center mb-6 text-blue-400">
-                <ShieldAlert size={32} />
-              </div>
-
-              <h3 className="text-2xl font-bold text-white mb-3">Protected Repository</h3>
-              <p className="text-slate-300 leading-relaxed text-sm mb-6">
-                This APK is securely stored in a private GitHub repository. To download and install it, you must be an authorized user. Please contact the team for access.
-              </p>
-
-              <button
-                onClick={() => setShowDownloadAlert(false)}
-                className="btn-primary w-full py-3 rounded-xl text-white font-semibold flex items-center justify-center gap-2"
-              >
-                Understood
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }

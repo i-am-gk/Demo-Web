@@ -17,7 +17,7 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    /* Smooth scrolling is handled by Lenis in App.jsx */
   }
 
   body {
@@ -45,7 +45,7 @@
   }
 }
 
-@layer utilities {
+@layer components {
   .gradient-text {
     background: linear-gradient(135deg, #2563EB 0%, #06B6D4 50%, #14B8A6 100%);
     -webkit-background-clip: text;
@@ -63,18 +63,21 @@
   }
 
   .glass {
-    background: rgba(255, 255, 255, 0.04);
+    background-color: rgba(255, 255, 255, 0.04);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .glass-card {
-    background: rgba(15, 23, 42, 0.6);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
+    background-color: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(37, 99, 235, 0.2);
-    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+                border-color 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+                box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+                background-color 0.4s cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   .glass-card:hover {
@@ -95,7 +98,8 @@
     background: linear-gradient(135deg, #2563EB, #06B6D4);
     position: relative;
     overflow: hidden;
-    transition: all 0.3s ease;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
 
   .btn-primary::before {
@@ -105,6 +109,13 @@
     background: linear-gradient(135deg, #1D4ED8, #0891B2);
     opacity: 0;
     transition: opacity 0.3s;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .btn-primary > * {
+    position: relative;
+    z-index: 1;
   }
 
   .btn-primary:hover::before {
@@ -118,12 +129,13 @@
 
   .btn-outline {
     border: 1px solid rgba(6, 182, 212, 0.5);
-    background: transparent;
-    transition: all 0.3s ease;
+    background-color: transparent;
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   }
 
   .btn-outline:hover {
-    background: rgba(6, 182, 212, 0.1);
+    background-color: rgba(6, 182, 212, 0.1);
     border-color: #06B6D4;
     box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
     transform: translateY(-2px);
@@ -165,6 +177,15 @@
 @keyframes waveform {
   0%, 100% { transform: scaleY(0.3); }
   50% { transform: scaleY(1); }
+}
+
+@keyframes waveform-bar {
+  0%, 100% { transform: scaleY(0.2); opacity: 0.5; }
+  16% { transform: scaleY(1); opacity: 1; }
+  33% { transform: scaleY(0.4); opacity: 0.7; }
+  50% { transform: scaleY(0.8); opacity: 1; }
+  66% { transform: scaleY(0.3); opacity: 0.6; }
+  83% { transform: scaleY(1); opacity: 1; }
 }
 
 @keyframes rotate-slow {

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { CheckCircle2, XCircle, MinusCircle, Crown, Swords, Zap } from 'lucide-react';
+import { CheckCircle2, XCircle, MinusCircle, Crown, Swords } from 'lucide-react';
 
 const FEATURES = [
   '100% Offline Capability',
@@ -71,16 +71,6 @@ export default function ComparisonSection() {
     show: {
       opacity: 1,
       transition: { staggerChildren: 0.15 }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30, scale: 0.9 },
-    show: { 
-      opacity: 1, 
-      y: 0, 
-      scale: 1, 
-      transition: { type: 'spring', bounce: 0.4, duration: 0.8 } 
     }
   };
 
@@ -198,8 +188,8 @@ export default function ComparisonSection() {
                       }`}
                     >
                       {app.isMain && (
-                        <motion.div 
-                          className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent skew-x-12"
+                        <motion.div
+                          className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent skew-x-12 pointer-events-none"
                           animate={{ x: ['-100%', '200%'] }}
                           transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
                         />

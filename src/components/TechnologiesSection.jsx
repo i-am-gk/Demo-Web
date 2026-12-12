@@ -42,12 +42,7 @@ function TechCard({ tech, index }) {
       </div>
 
       {/* Animated underline glow on hover */}
-      <motion.div
-        initial={{ width: 0 }}
-        whileHover={{ width: '60%' }}
-        transition={{ duration: 0.3 }}
-        className={`h-px bg-gradient-to-r ${tech.color} rounded-full`}
-      />
+      <div className={`h-px w-0 group-hover:w-3/5 transition-all duration-300 bg-gradient-to-r ${tech.color} rounded-full`} />
     </motion.div>
   );
 }

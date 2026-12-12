@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Mic, Cpu, GitBranch, Speaker, ArrowDown } from 'lucide-react';
 
 const PIPELINE_NODES = [
@@ -135,31 +135,38 @@ export default function PipelineSection() {
   const TOTAL_STEPS = PIPELINE_NODES.length + 1 + 1; // nodes + modules + output
 
   useEffect(() => {
-    const step = activeStep;
-    let timeout;
+    if (activeStep < PIPELINE_NODES.length) {
+      const timeout = setTimeout(
+        () => setActiveStep(activeStep + 1),
+        PIPELINE_NODES[activeStep]?.duration || 1000
+      );
+      return () => clearTimeout(timeout);
+    }
 
-    if (step < PIPELINE_NODES.length) {
-      timeout = setTimeout(() => setActiveStep(step + 1), PIPELINE_NODES[step]?.duration || 1000);
-    } else if (step === PIPELINE_NODES.length) {
-      // Animate modules one by one
+    if (activeStep === PIPELINE_NODES.length) {
       setModuleActive(0);
-      timeout = setTimeout(() => setModuleActive(1), 400);
+      const t1 = setTimeout(() => setModuleActive(1), 400);
       const t2 = setTimeout(() => setModuleActive(2), 800);
       const t3 = setTimeout(() => {
         setModuleActive(-1);
-        setActiveStep(step + 1);
+        setActiveStep(activeStep + 1);
       }, 1800);
-      return () => { clearTimeout(t2); clearTimeout(t3); };
-    } else if (step === PIPELINE_NODES.length + 1) {
+      return () => {
+        clearTimeout(t1);
+        clearTimeout(t2);
+        clearTimeout(t3);
+      };
+    }
+
+    if (activeStep === PIPELINE_NODES.length + 1) {
       setOutputActive(true);
-      timeout = setTimeout(() => {
+      const timeout = setTimeout(() => {
         setOutputActive(false);
         setActiveStep(0);
         setModuleActive(-1);
       }, 2000);
+      return () => clearTimeout(timeout);
     }
-
-    return () => clearTimeout(timeout);
   }, [activeStep]);
 
   return (
@@ -200,14 +207,14 @@ export default function PipelineSection() {
             {/* Main pipeline nodes */}
             {PIPELINE_NODES.map((node, i) => (
               <div key={node.id} className="flex flex-col items-center">
-                <PipelineNode node={node} isActive={i === activeStep - 1 || (activeStep > i && i === PIPELINE_NODES.length - 1 && activeStep === PIPELINE_NODES.length)} index={i} />
-                <AnimatedArrow isActive={i < activeStep - 1 || (activeStep === PIPELINE_NODES.length && i === PIPELINE_NODES.length - 1)} />
+                <PipelineNode node={node} isActive={i === activeStep} index={i} />
+                <AnimatedArrow isActive={i === activeStep - 1} />
               </div>
             ))}
 
             {/* Module selection branch */}
             <div className="flex flex-col items-center">
-              <div className="flex items-end gap-4 sm:gap-8">
+              <div className="flex items-stretch gap-3 sm:gap-8">
                 {MODULE_NODES.map((mod, mi) => (
                   <motion.div
                     key={mod.label}
@@ -216,7 +223,7 @@ export default function PipelineSection() {
                       scale: [1, 1.08, 1],
                     } : { boxShadow: '0 0 0px transparent', scale: 1 }}
                     transition={{ duration: 0.6, repeat: moduleActive === mi ? Infinity : 0 }}
-                    className={`flex flex-col items-center gap-2 p-3 sm:p-4 rounded-2xl bg-gradient-to-br ${mod.color} transition-all duration-300 ${moduleActive >= 0 && moduleActive !== mi ? 'opacity-40' : ''}`}
+                    className={`flex flex-col items-center justify-center gap-2 p-3 sm:p-4 rounded-2xl bg-gradient-to-br ${mod.color} transition-all duration-300 ${moduleActive >= 0 && moduleActive !== mi ? 'opacity-40' : ''}`}
                   >
                     <span className="text-2xl">{mod.icon}</span>
                     <span className="text-white text-xs font-bold text-center leading-tight">{mod.label}</span>
@@ -236,7 +243,7 @@ export default function PipelineSection() {
               <div
                 key={i}
                 className={`rounded-full transition-all duration-300 ${
-                  activeStep >= i + 1
+                  activeStep >= i
                     ? 'w-6 h-1.5 bg-gradient-to-r from-blue-500 to-cyan-400'
                     : 'w-1.5 h-1.5 bg-white/15'
                 }`}

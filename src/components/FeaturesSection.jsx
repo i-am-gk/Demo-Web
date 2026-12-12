@@ -77,8 +77,7 @@ function FeatureCard({ feature }) {
     <motion.div
       variants={cardVariants}
       whileHover={{ y: -8, transition: { duration: 0.3 } }}
-      className="glass-card rounded-2xl p-6 flex flex-col gap-4 group cursor-default"
-      style={{ '--glow': feature.glow }}
+      className="relative glass-card rounded-2xl p-6 flex flex-col gap-4 group cursor-default"
     >
       {/* Icon */}
       <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${feature.color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}

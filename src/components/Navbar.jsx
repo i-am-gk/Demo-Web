@@ -18,8 +18,15 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, []);
 
   return (
@@ -63,17 +70,21 @@ export default function Navbar() {
           {/* CTA */}
           <div className="hidden md:flex items-center gap-3">
             <button
+              type="button"
               onClick={() => window.dispatchEvent(new Event('openDownloadModal'))}
               className="btn-primary text-white text-sm font-semibold px-5 py-2.5 rounded-full flex items-center gap-2 relative z-10"
             >
-              <span>Download APK</span>
+              <span className="relative z-10">Download APK</span>
             </button>
           </div>
 
           {/* Mobile menu button */}
           <button
+            type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            className="md:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
             id="mobile-menu-btn"
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -89,7 +100,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="fixed top-16 left-4 right-4 z-40 glass rounded-2xl p-6 md:hidden"
+            className="fixed top-16 left-4 right-4 z-40 rounded-2xl p-6 md:hidden bg-slate-900/95 backdrop-blur-xl border border-white/10 shadow-2xl"
           >
             <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
@@ -103,13 +114,14 @@ export default function Navbar() {
                 </a>
               ))}
               <button
+                type="button"
                 onClick={() => {
                   setMenuOpen(false);
                   window.dispatchEvent(new Event('openDownloadModal'));
                 }}
                 className="btn-primary text-white text-sm font-semibold px-5 py-3 rounded-full text-center mt-2 relative z-10 w-full"
               >
-                Download APK
+                <span className="relative z-10">Download APK</span>
               </button>
             </div>
           </motion.div>
